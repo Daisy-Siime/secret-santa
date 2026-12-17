@@ -1,0 +1,17 @@
+# Local secrets and database
+Backend/.env
+Backend/db.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+Backend/.venv/
+Backend/venv/
+
+# Frontend dependencies and build output
+Frontend/secret-santa/node_modules/
+Frontend/secret-santa/dist/
+Frontend/secret-santa/.env.local
+
+# Deployment bundle (contains source and generated frontend build)
+SecretSanta-PythonAnywhere.zip
