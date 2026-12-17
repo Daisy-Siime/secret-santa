@@ -15,7 +15,7 @@ python manage.py runserver
 Keep that terminal running. In **Terminal 2**, start the React frontend:
 
 ```powershell
-cd ..\Frontend\secret-santa
+cd ..\Frontend
 npm install
 npm run dev
 ```
@@ -28,9 +28,9 @@ The frontend build is served by Django at `/`; API paths remain under `/api/`. V
 
 1. Upload `SecretSanta-PythonAnywhere.zip` from the project folder to your PythonAnywhere home directory and unzip it into `~/SecretSanta`. Check the account's system image: `innit` supports Python 3.12, while `haggis` supports up to Python 3.10. Create a virtualenv with an available version, for example `mkvirtualenv --python=python3.12 secret-santa-venv`, and use the same version for the Web app.
 2. In a Bash console run `cd ~/SecretSanta/Backend`, activate your virtualenv with `workon secret-santa-venv`, and install dependencies with `pip install -r requirements.txt`. Create a production `.env` here with `DJANGO_DEBUG=false`, a fresh `DJANGO_SECRET_KEY` (generate one with `python -c "import secrets; print(secrets.token_urlsafe(64))"`), and `DJANGO_ALLOWED_HOSTS=YOURUSERNAME.pythonanywhere.com`. Do not upload the local `.env`.
-3. The ZIP already includes the production React `dist` directory beside `Backend`, so Node.js is not needed on PythonAnywhere.
+3. The ZIP already includes the production React `Frontend/dist` directory beside `Backend`, so Node.js is not needed on PythonAnywhere.
 4. Run `python manage.py migrate` from `Backend`.
 5. In the PythonAnywhere Web tab, create a **Manual Configuration** web app using the same Python version as the virtualenv and set its virtualenv path. Edit the WSGI file so it adds `/home/YOURUSERNAME/SecretSanta/Backend` to `sys.path`, sets `DJANGO_SETTINGS_MODULE` to `SecretSanta.settings`, then calls `get_wsgi_application()`. The Django settings load `Backend/.env`. PythonAnywhere's WSGI file is separate from the project's `SecretSanta/wsgi.py`.
-6. Add a PythonAnywhere static file mapping: URL `/static/` to the absolute path `Frontend/secret-santa/dist`. Enable **Force HTTPS** on PythonAnywhere's Web tab after the app works over HTTPS; leave `DJANGO_SECURE_SSL_REDIRECT=false` to avoid competing redirects. Reload the web app.
+6. Add a PythonAnywhere static file mapping: URL `/static/` to the absolute path `Frontend/dist`. Enable **Force HTTPS** on PythonAnywhere's Web tab after the app works over HTTPS; leave `DJANGO_SECURE_SSL_REDIRECT=false` to avoid competing redirects. Reload the web app.
 
 The production SQLite database lives at `Backend/db.sqlite3`; keep the project directory persistent and back up that file. For a free account, PythonAnywhere currently lists 100 CPU seconds, 512 MiB disk, one web app/worker, and a one-month expiry; check their current [free account limits](https://help.pythonanywhere.com/pages/FreeAccountsFeatures/) before relying on it for an ongoing team event. Their [Django deployment guide](https://help.pythonanywhere.com/pages/DeployExistingDjangoProject/) describes the WSGI setup, and their [React integration guide](https://help.pythonanywhere.com/pages/React/) describes serving the built frontend and static assets.

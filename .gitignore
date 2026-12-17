@@ -9,9 +9,9 @@ Backend/.venv/
 Backend/venv/
 
 # Frontend dependencies and build output
-Frontend/secret-santa/node_modules/
-Frontend/secret-santa/dist/
-Frontend/secret-santa/.env.local
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env.local
 
 # Deployment bundle (contains source and generated frontend build)
 SecretSanta-PythonAnywhere.zip
