@@ -10,7 +10,6 @@ Backend/venv/
 
 # Frontend dependencies and build output
 Frontend/node_modules/
-Frontend/dist/
 Frontend/.env.local
 
 # Deployment bundle (contains source and generated frontend build)
